@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "openclipboard"
+version = "1.0.0"
+description = "Your Clipboard. Your History. Your Control. Modern, privacy-first, cross-platform clipboard manager."
+readme = "README.md"
+requires-python = ">=3.12"
+authors = [
+    { name = "Nazmicanyrs" }
+]
+license = { file = "LICENSE" }
+dependencies = [
+    "PySide6>=6.6.0",
+    "pydantic>=2.5.0",
+    "Pillow>=10.0.0",
+    "cryptography>=42.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.3.0",
+    "pyinstaller>=6.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/Nazmicanyrs/OpenClipboard"
+Repository = "https://github.com/Nazmicanyrs/OpenClipboard"
+
+[project.scripts]
+openclipboard = "openclipboard.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
